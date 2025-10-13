@@ -1,11 +1,23 @@
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Text from "./components/text.jsx";
-import "./App.css";
+import HomePage from "./pages/homePage.jsx";
+import LoginPage from "./pages/loginPage.jsx";
+import RegisterPage from "./pages/registerPage.jsx";
+
 
 function App() {
   return (
-    <div className="w-full h-[600px]">
-      <Text />
-    </div>
+    <BrowserRouter>
+      <div className="w-full h-screen bg-primary text-secondary ">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/text" element={<Text />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          
+        </Routes>
+      </div>
+    </BrowserRouter>
   );
 }
 
